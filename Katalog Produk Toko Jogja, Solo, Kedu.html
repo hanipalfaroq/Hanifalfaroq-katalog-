@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Katalog Produk Toko Jogja, Solo, Kedu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0ea;--card:#fff;--ink:#16211b;--mute:#5d6b63;--line:#d9ddd3;--brand:#2c4a3a;--brand-ink:#fff;--hot:#d9531e;--ok:#1f7a4d;--bad:#a33a2a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121915;--card:#1b251f;--ink:#e8eee9;--mute:#9db0a4;--line:#2e3b33;--brand:#8fc3a2;--brand-ink:#10201a;--hot:#ff8a55;--ok:#6fd19b;--bad:#ff8f7d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121915;--card:#1b251f;--ink:#e8eee9;--mute:#9db0a4;--line:#2e3b33;--brand:#8fc3a2;--brand-ink:#10201a;--hot:#ff8a55;--ok:#6fd19b;--bad:#ff8f7d;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 Figtree,system-ui,sans-serif}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;margin:0;line-height:1.1}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
+.logo b{font:800 18px "Bricolage Grotesque",sans-serif;display:block}
+.logo span{font-size:12px;color:var(--mute)}
+.hero{background:var(--brand);color:var(--brand-ink);border-radius:20px;margin-top:16px;padding:24px;display:grid;gap:20px;grid-template-columns:1.2fr 1fr}
+.hero h1{font-size:clamp(28px,5vw,44px);font-weight:800}
+.hero p{margin:10px 0 0;max-width:46ch;opacity:.9}
+.promo{margin-top:16px;display:inline-flex;align-items:center;gap:10px;background:var(--hot);color:#fff;border:0;border-radius:12px;padding:12px 16px;font-weight:600;cursor:pointer}
+.promo strong{font:800 28px "Bricolage Grotesque",sans-serif}
+.picker{background:var(--card);color:var(--ink);border-radius:16px;padding:16px;align-self:start}
+.picker h2{font-size:18px;margin-bottom:10px}
+label{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-bottom:4px}
+select,input[type=search]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.picker small{display:block;margin-top:10px;color:var(--mute)}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:20px;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;padding:10px 14px;cursor:pointer;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button[aria-pressed=true]{color:var(--ink);font-weight:600;border-color:var(--hot)}
+.filters{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:16px;display:grid;gap:12px;grid-template-columns:2fr 1fr 1fr}
+.chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chips button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.sort{margin-left:auto;width:auto}
+.count{margin:16px 0 8px;color:var(--mute)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));padding-bottom:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left;padding:0;cursor:pointer;display:flex;flex-direction:column}
+.ph{aspect-ratio:1/1;display:grid;place-items:center;font-size:56px;position:relative}
+.badge{position:absolute;top:8px;left:8px;background:var(--hot);color:#fff;font-size:12px;font-weight:600;border-radius:6px;padding:2px 7px}
+.info{padding:12px;display:grid;gap:4px}
+.info h3{font-size:15px}
+.meta{color:var(--mute);font-size:13px}
+.price{font-weight:600}
+.price s{color:var(--mute);font-weight:400;font-size:13px;margin-left:4px}
+.dots{display:flex;gap:4px;align-items:center;font-size:12px;color:var(--mute)}
+.dots i{width:12px;height:12px;border-radius:50%;border:1px solid var(--line);display:inline-block}
+.stock{font-size:13px;color:var(--ok);padding-top:6px;border-top:1px solid var(--line);margin-top:4px}
+.empty{grid-column:1/-1;padding:40px 0;text-align:center;color:var(--mute)}
+dialog{border:0;border-radius:18px;padding:0;max-width:480px;width:calc(100% - 24px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.dlg{padding:20px;display:grid;gap:12px}
+.dlg .ph{aspect-ratio:2/1;border-radius:12px;font-size:64px}
+.x{justify-self:end;border:1px solid var(--line);background:none;border-radius:8px;padding:4px 10px;cursor:pointer}
+.sz{display:flex;flex-wrap:wrap;gap:6px}
+.sz span{border:1px solid var(--line);border-radius:6px;padding:2px 9px;font-size:13px}
+.st{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.st li{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.st b{display:block}
+.st .no{color:var(--bad);font-size:13px}
+.wa{background:var(--ok);color:#fff;border-radius:8px;padding:6px 12px;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.filters>div:first-child{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo"><b>Katalog Produk</b><span>Toko area Jogja, Solo, Kedu</span></div>
+  <div class="meta" id="tglTop"></div>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1>Cek stok di toko terdekat</h1>
+      <p>Semua produk di katalog ini ada stoknya di toko area Jogja, Solo Raya, dan Kedu. Pilih toko untuk melihat produk yang tersedia, lalu tanya langsung lewat WhatsApp.</p>
+      <button class="promo" id="btnPromo"><strong>50%</strong> Lihat produk promo</button>
+    </div>
+    <div class="picker">
+      <h2>Mau belanja di toko mana?</h2>
+      <label for="toko">Toko</label>
+      <select id="toko"></select>
+      <small>Stok diperbarui 6 Des 2026</small>
+    </div>
+  </section>
+
+  <nav class="tabs" id="tabs" aria-label="Kategori"></nav>
+
+  <section class="filters" aria-label="Filter produk">
+    <div><label for="q">Cari produk</label><input type="search" id="q" placeholder="Nama produk"></div>
+    <div><label for="untuk">Untuk</label><select id="untuk"><option value="">Semua</option><option>Pria</option><option>Wanita</option><option>Unisex</option></select></div>
+    <div><label for="ukuran">Ukuran</label><select id="ukuran"></select></div>
+    <div class="chips" id="chips" role="group" aria-label="Diskon">
+      <label style="margin:0 4px 0 0">Diskon</label>
+      <select class="sort" id="sort" aria-label="Urutkan">
+        <option value="rek">Rekomendasi</option><option value="murah">Harga terendah</option><option value="mahal">Harga tertinggi</option><option value="diskon">Diskon terbesar</option>
+      </select>
+    </div>
+  </section>
+
+  <p class="count" id="count" aria-live="polite"></p>
+  <section class="grid" id="grid"></section>
+</main>
+
+<dialog id="dlg"></dialog>
+
+<script>
+var stores=[
+ {id:"jgj-malioboro",name:"Malioboro",city:"Jogja",wa:"6281200000001"},
+ {id:"jgj-seturan",name:"Seturan",city:"Jogja",wa:"6281200000002"},
+ {id:"jgj-godean",name:"Godean",city:"Jogja",wa:"6281200000003"},
+ {id:"slo-slamet",name:"Slamet Riyadi",city:"Solo",wa:"6281200000004"},
+ {id:"slo-palur",name:"Palur",city:"Solo",wa:"6281200000005"},
+ {id:"kdu-magelang",name:"Magelang",city:"Kedu",wa:"6281200000006"},
+ {id:"kdu-temanggung",name:"Temanggung",city:"Kedu",wa:"6281200000007"}
+];
+var G={Apparel:"👕",Bags:"🎒",Footwear:"👟",Accessories:"⌚",Headwear:"🧢",Equipment:"⛺",Logowear:"🧦"};
+var AP=["S","M","L","XL","XXL"],FW=["39","40","41","42","43","44"];
+var P=[
+ ["X-DUBLIN","Apparel","Pria","Top",169000,50,["#2f5fb3","#1c2b52","#222","#c4a97a","#6b5a3b"],AP],
+ ["CALDERA PINCH 2.0","Footwear","Pria","Sandal",259000,50,["#222","#6b7140"],FW],
+ ["BUGLE 2.0","Footwear","Pria","Shoes",1179000,50,["#222","#6b7140"],FW],
+ ["COVERT INVISIBLE","Accessories","Pria","Sock",59000,50,["#222","#bbb"],["All size"]],
+ ["KAVERY 1.0","Footwear","Pria","Shoes",779000,50,["#222","#777","#6b7140"],FW],
+ ["TIGERHOOD HOODIE ZIP","Apparel","Pria","Sweater",589000,50,["#c0272d","#222"],AP],
+ ["ALTO HIKE PANTS","Apparel","Pria","Pants",659000,50,["#7a7f8a","#6b7140"],AP],
+ ["VISAGE","Accessories","Pria","Watches",559000,50,["#6b7140","#222"],["All size"]],
+ ["TRAIL TEE LONG SLEEVE","Apparel","Pria","Top",249000,40,["#1f4d3a","#222"],AP],
+ ["RIDGE DAYPACK 22L","Bags","Unisex","Backpack",449000,30,["#222","#2c4a3a","#d9531e"],["All size"]],
+ ["SUMMIT BEANIE","Headwear","Unisex","Beanie",99000,20,["#222","#8a8f98"],["All size"]],
+ ["CAMP STOVE MINI","Equipment","Unisex","Stove",325000,10,["#999"],["All size"]],
+ ["WANITA HIKE JACKET","Apparel","Wanita","Jacket",699000,35,["#8a3b5c","#2c4a3a"],AP],
+ ["LOGO TEE CLASSIC","Logowear","Unisex","Top",129000,0,["#fff","#222"],AP]
+].map(function(a,i){
+  var st={};
+  stores.forEach(function(s,j){st[s.id]=(i*5+j*11+3)%8;});
+  return {i:i,n:a[0],cat:a[1],g:a[2],t:a[3],base:a[4],d:a[5],c:a[6],sz:a[7],st:st,price:Math.round(a[4]*(100-a[5])/100/500)*500};
+});
+var S={cat:"Semua",q:"",untuk:"",uk:"",d:-1,sort:"rek",toko:"all"};
+var $=function(id){return document.getElementById(id)};
+var rp=function(n){return "Rp "+n.toLocaleString("id-ID")};
+
+$("tglTop").textContent="6 Des 2026";
+$("toko").innerHTML='<option value="all">Semua toko</option>'+["Jogja","Solo","Kedu"].map(function(c){
+  return '<optgroup label="'+c+'">'+stores.filter(function(s){return s.city===c}).map(function(s){return '<option value="'+s.id+'">'+s.name+'</option>'}).join("")+'</optgroup>';}).join("");
+$("ukuran").innerHTML='<option value="">Semua</option>'+AP.concat(FW).map(function(x){return "<option>"+x+"</option>"}).join("");
+$("tabs").innerHTML=["Semua"].concat(Object.keys(G)).map(function(c){return '<button data-c="'+c+'" aria-pressed="'+(c==="Semua")+'">'+c+'</button>'}).join("");
+var chipDefs=[["Semua",-1],["Promo",1],["10%",10],["20%",20],["30%",30],["40%",40],["50%",50]];
+var chipBox=$("chips");
+chipDefs.forEach(function(x){var b=document.createElement("button");b.textContent=x[0];b.dataset.d=x[1];b.setAttribute("aria-pressed",x[1]===-1);chipBox.insertBefore(b,$("sort"));});
+
+function stock(p){return stores.reduce(function(a,s){return a+((S.toko==="all"||S.toko===s.id)&&p.st[s.id]>0?1:0)},0)}
+function render(){
+  var list=P.filter(function(p){
+    if(S.cat!=="Semua"&&p.cat!==S.cat)return false;
+    if(S.q&&p.n.toLowerCase().indexOf(S.q.toLowerCase())<0)return false;
+    if(S.untuk&&p.g!==S.untuk)return false;
+    if(S.uk&&p.sz.indexOf(S.uk)<0)return false;
+    if(S.d>=1&&p.d<S.d)return false;
+    return stock(p)>0;
+  });
+  if(S.sort==="murah")list.sort(function(a,b){return a.price-b.price});
+  if(S.sort==="mahal")list.sort(function(a,b){return b.price-a.price});
+  if(S.sort==="diskon")list.sort(function(a,b){return b.d-a.d});
+  var nm=S.toko==="all"?"semua toko":"toko "+stores.filter(function(s){return s.id===S.toko})[0].name;
+  $("count").innerHTML="<b>"+list.length+" produk</b> di "+nm;
+  $("grid").innerHTML=list.length?list.map(function(p){
+    return '<button class="card" data-i="'+p.i+'"><div class="ph" style="background:linear-gradient(135deg,'+p.c[0]+'33,'+p.c[p.c.length-1]+'55)">'+(p.d?'<span class="badge">-'+p.d+'%</span>':'')+G[p.cat]+'</div><div class="info"><h3>'+p.n+'</h3><div class="meta">'+p.g+' · '+p.t+'</div><div class="price">'+(p.d?'':'')+rp(p.price)+(p.d?'<s>'+rp(p.base)+'</s>':'')+'</div><div class="dots">'+p.c.slice(0,4).map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+p.c.length+' warna</div><div class="stock">Ada di '+stock(p)+' toko</div></div></button>';
+  }).join(""):'<div class="empty">Tidak ada produk yang cocok. Ubah filter atau pilih toko lain.</div>';
+}
+function openP(i){
+  var p=P[i];
+  $("dlg").innerHTML='<div class="dlg"><button class="x" id="close">Tutup</button><div class="ph" style="background:linear-gradient(135deg,'+p.c[0]+'33,'+p.c[p.c.length-1]+'55)">'+G[p.cat]+'</div><div><h2>'+p.n+'</h2><div class="meta">'+p.g+' · '+p.t+'</div></div><div class="price" style="font-size:18px">'+rp(p.price)+(p.d?'<s>'+rp(p.base)+'</s>':'')+'</div><div class="dots">'+p.c.map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+p.c.length+' warna</div><div><label>Ukuran</label><div class="sz">'+p.sz.map(function(x){return '<span>'+x+'</span>'}).join("")+'</div></div><div><label>Stok per toko</label><ul class="st">'+stores.map(function(s){
+    var q=p.st[s.id];var msg=encodeURIComponent("Halo, apakah "+p.n+" masih ready di toko "+s.name+"?");
+    return '<li><div><b>'+s.name+'</b><span class="meta">'+s.city+'</span></div>'+(q>0?'<span class="meta">Sisa '+q+'</span><a class="wa" href="https://wa.me/'+s.wa+'?text='+msg+'" target="_blank" rel="noopener">Tanya via WhatsApp</a>':'<span class="no">Stok habis</span>')+'</li>';}).join("")+'</ul></div></div>';
+  $("dlg").showModal();
+  $("close").onclick=function(){$("dlg").close()};
+}
+$("grid").addEventListener("click",function(e){var c=e.target.closest(".card");if(c)openP(+c.dataset.i)});
+$("dlg").addEventListener("click",function(e){if(e.target===$("dlg"))$("dlg").close()});
+$("tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;S.cat=b.dataset.c;[].forEach.call($("tabs").children,function(x){x.setAttribute("aria-pressed",x===b)});render()});
+chipBox.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;S.d=+b.dataset.d;[].forEach.call(chipBox.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b)});render()});
+$("btnPromo").onclick=function(){chipBox.querySelector('[data-d="1"]').click();$("grid").scrollIntoView({behavior:"smooth"})};
+$("q").oninput=function(){S.q=this.value;render()};
+$("untuk").onchange=function(){S.untuk=this.value;render()};
+$("ukuran").onchange=function(){S.uk=this.value;render()};
+$("sort").onchange=function(){S.sort=this.value;render()};
+$("toko").onchange=function(){S.toko=this.value;render()};
+render();
+</script>
+</body>
+</html>
